@@ -253,6 +253,7 @@ photo=<binary, ixtiyoriy>, file=<binary, ixtiyoriy>
 - `fileLink == null` bo‘lsa Info da fayl yo‘q.
 - Landing: `GET /api/landing/subcategories/{id}/infos` va `GET /api/landing/infos/{id}` javobidagi har bir info da `fileLink` bor.
 - Faylni ochish: `GET {API_BASE}/api/files/{fileLink}` (public). Frontendda **“Ko‘rish”** tugmasi bosilganda shu URL yangi tabda ochiladi.
+- Yuklash hajmi chegarasi: bitta fayl **100MB** gacha, butun so‘rov **110MB** gacha. Undan katta fayl 413 yoki 500 (`Maximum upload size exceeded`) qaytaradi — frontendda shu hajmni oldindan tekshiring.
 
 ---
 
