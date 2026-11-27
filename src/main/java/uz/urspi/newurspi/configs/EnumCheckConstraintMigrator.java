@@ -24,6 +24,7 @@ public class EnumCheckConstraintMigrator implements CommandLineRunner {
         dropIfExists("permissions_resource_check");
         dropIfExists("permissions_action_check");
         dropIfExists("permissions_status_check");
+        dropMenuSubCategoryContentTypeCheck();
         deleteStalePermissions();
         dropLeftoverTables();
         migrateLegacyTextColumns();
@@ -34,6 +35,15 @@ public class EnumCheckConstraintMigrator implements CommandLineRunner {
     private void dropIfExists(String constraintName) {
         jdbcTemplate.execute("ALTER TABLE IF EXISTS permissions DROP CONSTRAINT IF EXISTS " + constraintName);
         log.info("Dropped stale check constraint if present: {}", constraintName);
+    }
+
+    /**
+     * MenuContentType ga yangi qiymat (FILE) qo'shilganda eski bazadagi check constraint
+     * (FEED/TABLE/LINK) insertni rad etadi - constraint olib tashlanadi.
+     */
+    private void dropMenuSubCategoryContentTypeCheck() {
+        jdbcTemplate.execute("ALTER TABLE IF EXISTS menu_subcategories DROP CONSTRAINT IF EXISTS menu_subcategories_content_type_check");
+        log.info("Dropped stale check constraint if present: menu_subcategories_content_type_check");
     }
 
     private void deleteStalePermissions() {

@@ -45,8 +45,8 @@ public class MenuInfoServiceImpl implements MenuInfoService {
     public MenuInfoResponse create(MenuInfoDTO dto) {
         MenuSubCategory sub = subCategoryRepository.findById(dto.getSubCategoryId())
                 .orElseThrow(() -> new ResourceNotFoundException("Menu subcategory not found with id = " + dto.getSubCategoryId()));
-        if (sub.getContentType() == MenuContentType.LINK) {
-            throw new BadRequestException("Cannot create Info under LINK subcategory");
+        if (sub.getContentType() == MenuContentType.LINK || sub.getContentType() == MenuContentType.FILE) {
+            throw new BadRequestException("Cannot create Info under " + sub.getContentType() + " subcategory");
         }
         MenuInfo info = MenuInfo.builder()
                 .subCategory(sub)
@@ -89,8 +89,8 @@ public class MenuInfoServiceImpl implements MenuInfoService {
         MenuInfo info = getOrThrow(id);
         MenuSubCategory sub = subCategoryRepository.findById(dto.getSubCategoryId())
                 .orElseThrow(() -> new ResourceNotFoundException("Menu subcategory not found with id = " + dto.getSubCategoryId()));
-        if (sub.getContentType() == MenuContentType.LINK) {
-            throw new BadRequestException("Cannot attach Info to LINK subcategory");
+        if (sub.getContentType() == MenuContentType.LINK || sub.getContentType() == MenuContentType.FILE) {
+            throw new BadRequestException("Cannot attach Info to " + sub.getContentType() + " subcategory");
         }
         info.setSubCategory(sub);
         info.setTitleUz(dto.getTitleUz());

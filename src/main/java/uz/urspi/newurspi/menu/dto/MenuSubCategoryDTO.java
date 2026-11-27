@@ -1,10 +1,12 @@
 package uz.urspi.newurspi.menu.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.web.multipart.MultipartFile;
 import uz.urspi.newurspi.menu.MenuContentType;
 
 @Getter
@@ -29,5 +31,8 @@ public class MenuSubCategoryDTO {
     private String linkPath;
     @Schema(example = "DOCUMENT")
     private String linkTargetType;
+    @JsonIgnore
+    @Schema(description = "FILE uchun yuklanadigan fayl (faqat multipart/form-data)")
+    private MultipartFile file;
     private Integer sortOrder;
 }

@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -28,13 +29,21 @@ import java.util.List;
 public class MenuSubCategoryController {
     private final MenuSubCategoryService service;
 
-    @PostMapping
+    @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasAuthority('MENU_SUBCATEGORY_CREATE')")
-    @Operation(summary = "Create subcategory (FEED/TABLE/LINK)")
+    @Operation(summary = "Create subcategory (FEED/TABLE/LINK) - JSON. FILE uchun multipart endpointdan foydalaning")
     @ApiResponse(responseCode = "201", content = @Content(schema = @Schema(implementation = MenuSubCategoryResponseApi.class)))
     public ResponseEntity<RestApiResponse<MenuSubCategoryResponse>> create(@Valid @RequestBody MenuSubCategoryDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(
                 RestApiResponse.<MenuSubCategoryResponse>builder().message("SubCategory created").data(service.create(dto)).build());
+    }
+
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PreAuthorize("hasAuthority('MENU_SUBCATEGORY_CREATE')")
+    @Operation(summary = "Create subcategory (FEED/TABLE/LINK/FILE) - multipart; FILE bo'lsa `file` majburiy")
+    @ApiResponse(responseCode = "201", content = @Content(schema = @Schema(implementation = MenuSubCategoryResponseApi.class)))
+    public ResponseEntity<RestApiResponse<MenuSubCategoryResponse>> createMultipart(@Valid @ModelAttribute MenuSubCategoryDTO dto) {
+        return create(dto);
     }
 
     @GetMapping
@@ -52,11 +61,19 @@ public class MenuSubCategoryController {
         return ResponseEntity.ok(RestApiResponse.<MenuSubCategoryResponse>builder().message("SubCategory found").data(service.findById(id)).build());
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasAuthority('MENU_SUBCATEGORY_EDIT')")
     @ApiResponse(responseCode = "200", content = @Content(schema = @Schema(implementation = MenuSubCategoryResponseApi.class)))
     public ResponseEntity<RestApiResponse<MenuSubCategoryResponse>> update(@PathVariable Long id, @Valid @RequestBody MenuSubCategoryDTO dto) {
         return ResponseEntity.ok(RestApiResponse.<MenuSubCategoryResponse>builder().message("SubCategory updated").data(service.update(id, dto)).build());
+    }
+
+    @PutMapping(value = "/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PreAuthorize("hasAuthority('MENU_SUBCATEGORY_EDIT')")
+    @Operation(summary = "Update subcategory - multipart (FILE almashtirish uchun `file` yuboriladi)")
+    @ApiResponse(responseCode = "200", content = @Content(schema = @Schema(implementation = MenuSubCategoryResponseApi.class)))
+    public ResponseEntity<RestApiResponse<MenuSubCategoryResponse>> updateMultipart(@PathVariable Long id, @Valid @ModelAttribute MenuSubCategoryDTO dto) {
+        return update(id, dto);
     }
 
     @DeleteMapping("/{id}")

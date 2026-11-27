@@ -21,5 +21,6 @@ public class MenuSubCategoryLocalizedResponse {
     private String tableColumns;
     private String linkPath;
     private String linkTargetType;
+    private String fileLink;
     private Integer sortOrder;
 }

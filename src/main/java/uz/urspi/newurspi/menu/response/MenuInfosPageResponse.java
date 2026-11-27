@@ -19,6 +19,7 @@ public class MenuInfosPageResponse {
     private MenuContentType contentType;
     private String linkPath;
     private String linkTargetType;
+    private String fileLink;
     private List<MenuInfoLocalizedResponse> infos;
     private long totalElements;
     private int totalPages;

@@ -14,7 +14,7 @@ Bu hujjat sayt menyusi va “UrDPI ilmiy jurnallari” kabi sahifalar uchun back
 Menu (masalan: Faoliyat)
  └── Category (Ilmiy innovatsion faoliyat)
       └── SubCategory (UrDPI ilmiy jurnallari)
-           ├── contentType = TABLE | FEED | LINK
+           ├── contentType = TABLE | FEED | LINK | FILE
            └── Info (jadval qatori / yangilik kartasi)
                 └── Material (yil + fayl/son)
 ```
@@ -32,6 +32,7 @@ Menu (masalan: Faoliyat)
 | `TABLE` | Jadval; `infos` createdAt DESC (oxirgi birinchi) |
 | `FEED` | Yangilik/e’lon kartalari; `title`, `content`, `photoLink` |
 | `LINK` | `infos` bo‘sh; `linkPath` / `linkTargetType` bo‘yicha boshqa sahifaga yo‘naltirish |
+| `FILE` | `infos` bo‘sh; SubCategory ga yuklangan bitta fayl: `fileLink` (`/api/files/{fileLink}`) — yuklab olish / PDF ko‘rsatish |
 
 ---
 
@@ -76,9 +77,12 @@ GET /api/landing/categories/{categoryId}/subcategories?lang=uz
   "tableColumns": "[\"№\",\"Sahifa nomi\",\"Ko'rish\"]",
   "linkPath": null,
   "linkTargetType": null,
+  "fileLink": null,
   "sortOrder": 1
 }
 ```
+
+`FILE` bo‘lsa: `"contentType": "FILE", "fileLink": "0349b85b-....pdf"`.
 
 ```http
 GET /api/landing/subcategories/{id}?lang=uz
@@ -213,6 +217,27 @@ Token kerak. Permission lar: `MENU_*`, `MENU_CATEGORY_*`, `MENU_SUBCATEGORY_*`, 
 
 Info/Material create: `multipart/form-data` (`photo`, `file`, `cover` ixtiyoriy).
 
+### SubCategory + FILE (admin forma)
+
+"Sahifa ko‘rinishi (contentType)" select qiymatlari: `TABLE`, `FEED`, `LINK`, `FILE`.
+
+- `TABLE` / `FEED` / `LINK` — avvalgidek: `POST/PUT /api/menu-subcategories` (`application/json`).
+- `FILE` tanlansa forma **fayl input** ko‘rsatadi va so‘rov **`multipart/form-data`** bilan yuboriladi:
+
+```
+POST /api/menu-subcategories        (Content-Type: multipart/form-data)
+PUT  /api/menu-subcategories/{id}   (Content-Type: multipart/form-data)
+
+categoryId=1, nameUz=..., nameRu=..., nameEn=..., slug=..., sortOrder=1,
+contentType=FILE, file=<binary>
+```
+
+- Create: `contentType=FILE` bo‘lsa `file` **majburiy** (aks holda 400 `file is required when contentType is FILE`).
+- Update: `file` yuborilmasa eski fayl qoladi; yuborilsa almashtiriladi (eski o‘chadi). Turi FILE dan boshqasiga o‘zgarsa fayl tozalanadi.
+- Response (`MenuSubCategoryResponse`) va landing da `fileLink` maydoni bor.
+- FILE (va LINK) SubCategory ostiga Info qo‘shib bo‘lmaydi (400).
+- Faylni ochish: `GET {API_BASE}/api/files/{fileLink}` (public).
+
 ---
 
 ## 5. Cursor / AI uchun prompt (frontend)
@@ -228,6 +253,7 @@ SubCategory.contentType:
 - TABLE: jadval (№, title, Ko'rish). Infos createdAt DESC.
 - FEED: yangilik kartalari (title, content, photoLink, publishedAt).
 - LINK: infos bo'sh, linkPath ga yo'naltir.
+- FILE: infos bo'sh, fileLink bor — {API_BASE}/api/files/{fileLink} ni yuklab olish/ko'rish tugmasi sifatida ko'rsat.
 
 Oqim (jurnallar):
 1) GET /api/landing/subcategories/{id}/infos?lang=uz — jadval

@@ -101,6 +101,7 @@ public class MenuMapper {
                 .tableColumns(sub.getTableColumns())
                 .linkPath(sub.getLinkPath())
                 .linkTargetType(sub.getLinkTargetType())
+                .fileLink(sub.getFileLink())
                 .sortOrder(sub.getSortOrder())
                 .status(sub.getStatus())
                 .createdAt(sub.getCreatedAt())
@@ -122,6 +123,7 @@ public class MenuMapper {
                 .tableColumns(sub.getTableColumns())
                 .linkPath(sub.getLinkPath())
                 .linkTargetType(sub.getLinkTargetType())
+                .fileLink(sub.getFileLink())
                 .sortOrder(sub.getSortOrder())
                 .build();
     }

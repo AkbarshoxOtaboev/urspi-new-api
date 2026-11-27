@@ -368,12 +368,14 @@ public class LandingServiceImpl implements LandingService {
         MenuSubCategory sub = menuSubCategoryRepository.findByIdAndStatus(subCategoryId, Status.ACTIVE)
                 .orElseThrow(() -> new ResourceNotFoundException("Menu subcategory not found with id = " + subCategoryId));
         MenuSubCategoryLocalizedResponse subLocalized = menuMapper.toLocalized(sub, lang);
-        if (sub.getContentType() == MenuContentType.LINK) {
+        if (sub.getContentType() == MenuContentType.LINK || sub.getContentType() == MenuContentType.FILE) {
+            boolean isLink = sub.getContentType() == MenuContentType.LINK;
             return MenuInfosPageResponse.builder()
                     .subCategory(subLocalized)
                     .contentType(sub.getContentType())
-                    .linkPath(sub.getLinkPath())
-                    .linkTargetType(sub.getLinkTargetType())
+                    .linkPath(isLink ? sub.getLinkPath() : null)
+                    .linkTargetType(isLink ? sub.getLinkTargetType() : null)
+                    .fileLink(isLink ? null : sub.getFileLink())
                     .infos(Collections.emptyList())
                     .totalElements(0)
                     .totalPages(0)

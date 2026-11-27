@@ -54,6 +54,9 @@ public class MenuSubCategory extends BaseEntity {
 
     private String linkTargetType;
 
+    /** contentType = FILE bo'lganda yuklangan fayl nomi (/api/files/{fileLink}) */
+    private String fileLink;
+
     @Column(columnDefinition = "integer default 0")
     private Integer sortOrder;
 }

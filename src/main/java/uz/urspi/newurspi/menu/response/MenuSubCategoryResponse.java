@@ -26,6 +26,7 @@ public class MenuSubCategoryResponse {
     private String tableColumns;
     private String linkPath;
     private String linkTargetType;
+    private String fileLink;
     private Integer sortOrder;
     private Status status;
     private LocalDateTime createdAt;
