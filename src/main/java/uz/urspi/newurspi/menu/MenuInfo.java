@@ -51,6 +51,9 @@ public class MenuInfo extends BaseEntity {
 
     private String photoLink;
 
+    /** Info ga biriktirilgan fayl nomi (PDF, DOC va h.k.) — /api/files/{fileLink} */
+    private String fileLink;
+
     private LocalDate publishedAt;
 
     @Column(columnDefinition = "integer default 0")

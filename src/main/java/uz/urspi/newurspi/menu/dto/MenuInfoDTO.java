@@ -23,6 +23,8 @@ public class MenuInfoDTO {
     private String contentRu;
     private String contentEn;
     private MultipartFile photo;
+    /** Ixtiyoriy fayl (PDF, DOC va h.k.) — frontendda "Ko'rish" bosilganda ochiladi */
+    private MultipartFile file;
     private LocalDate publishedAt;
     private Integer sortOrder;
 }

@@ -21,6 +21,7 @@ public class MenuInfoLocalizedResponse {
     private String title;
     private String content;
     private String photoLink;
+    private String fileLink;
     private LocalDate publishedAt;
     private Integer sortOrder;
     private LocalDateTime createdAt;

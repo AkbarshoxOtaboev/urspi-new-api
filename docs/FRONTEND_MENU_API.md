@@ -238,6 +238,22 @@ contentType=FILE, file=<binary>
 - FILE (va LINK) SubCategory ostiga Info qo‘shib bo‘lmaydi (400).
 - Faylni ochish: `GET {API_BASE}/api/files/{fileLink}` (public).
 
+### Info + fayl (TABLE / FEED SubCategory ostida)
+
+`POST /api/menu-infos` va `PUT /api/menu-infos/{id}` — `multipart/form-data`:
+
+```
+subCategoryId=1, titleUz=..., titleRu=..., titleEn=..., contentUz=..., contentRu=..., contentEn=...,
+publishedAt=2026-11-27, sortOrder=1,
+photo=<binary, ixtiyoriy>, file=<binary, ixtiyoriy>
+```
+
+- `file` — **ixtiyoriy** (PDF, DOC va h.k.). Yuborilsa saqlanadi va response/landing da `fileLink` (fayl nomi) qaytadi.
+- Update: `file` yuborilmasa eski fayl qoladi; yuborilsa almashtiriladi (eski fayl o‘chadi).
+- `fileLink == null` bo‘lsa Info da fayl yo‘q.
+- Landing: `GET /api/landing/subcategories/{id}/infos` va `GET /api/landing/infos/{id}` javobidagi har bir info da `fileLink` bor.
+- Faylni ochish: `GET {API_BASE}/api/files/{fileLink}` (public). Frontendda **“Ko‘rish”** tugmasi bosilganda shu URL yangi tabda ochiladi.
+
 ---
 
 ## 5. Cursor / AI uchun prompt (frontend)
@@ -259,6 +275,15 @@ Oqim (jurnallar):
 1) GET /api/landing/subcategories/{id}/infos?lang=uz — jadval
 2) Ko'rish → GET /api/landing/infos/{id} — years[] DESC
 3) Yil → GET /api/landing/infos/{id}/materials?year=YYYY — materiallar
+
+Info + fayl (YANGI):
+- Har bir Info da ixtiyoriy `fileLink` maydoni bor (landing: infos[] va infos/{id}; admin: MenuInfoResponse).
+- TABLE jadvalida "Ko'rish" tugmasi:
+  * info.fileLink bor bo'lsa -> window.open(`${API_BASE}/api/files/${info.fileLink}`, '_blank') (PDF brauzerda ochiladi, boshqa turlar yuklanadi). Info detail/materials sahifasiga o'tkazma.
+  * info.fileLink yo'q bo'lsa -> eski oqim: /infos/{id} (years/materials) sahifasiga o'tish.
+- FEED kartalarida fileLink bor bo'lsa "Faylni ochish" tugmasi ko'rsat.
+- Admin forma (Info create/edit, multipart/form-data): subCategoryId, titleUz/Ru/En, contentUz/Ru/En, publishedAt, sortOrder, photo (ixtiyoriy), file (ixtiyoriy, yangi). Edit da file tanlanmasa eski fayl qoladi; mavjud fayl bo'lsa nomini/ko'rish havolasini ko'rsat.
+- Faqat TABLE/FEED SubCategory ostiga Info qo'shiladi (LINK/FILE da 400).
 
 lang: uz|ru|en. Token landing uchun kerak emas.
 API base: VITE_API_URL (yoki env). fileLink/photoLink ni API base bilan birlashtir.

@@ -25,6 +25,7 @@ public class MenuInfoResponse {
     private String contentRu;
     private String contentEn;
     private String photoLink;
+    private String fileLink;
     private LocalDate publishedAt;
     private Integer sortOrder;
     private Status status;

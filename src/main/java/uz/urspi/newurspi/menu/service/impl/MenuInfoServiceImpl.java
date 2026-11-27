@@ -57,6 +57,7 @@ public class MenuInfoServiceImpl implements MenuInfoService {
                 .contentRu(dto.getContentRu())
                 .contentEn(dto.getContentEn())
                 .photoLink(store(dto.getPhoto()))
+                .fileLink(store(dto.getFile()))
                 .publishedAt(dto.getPublishedAt())
                 .sortOrder(dto.getSortOrder() != null ? dto.getSortOrder() : 0)
                 .status(Status.ACTIVE)
@@ -105,6 +106,12 @@ public class MenuInfoServiceImpl implements MenuInfoService {
         if (photo != null) {
             info.setPhotoLink(photo);
         }
+        String file = store(dto.getFile());
+        if (file != null) {
+            String oldFile = info.getFileLink();
+            info.setFileLink(file);
+            deleteQuietly(oldFile);
+        }
         return mapper.toResponse(repository.save(info));
     }
 
@@ -128,6 +135,17 @@ public class MenuInfoServiceImpl implements MenuInfoService {
             return null;
         }
         return storageService.uploadFile(file);
+    }
+
+    private void deleteQuietly(String fileName) {
+        if (fileName == null || fileName.isBlank()) {
+            return;
+        }
+        try {
+            storageService.deleteFile(fileName);
+        } catch (RuntimeException e) {
+            log.warn("Could not delete file {}: {}", fileName, e.getMessage());
+        }
     }
 
     private MenuInfo getOrThrow(Long id) {
