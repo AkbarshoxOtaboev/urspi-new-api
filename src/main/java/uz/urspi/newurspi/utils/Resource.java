@@ -28,4 +28,5 @@ public enum Resource {
     MENU_SUBCATEGORY,
     MENU_INFO,
     MENU_MATERIAL,
+    SITE_SETTING,
 }

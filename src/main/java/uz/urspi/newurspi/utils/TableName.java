@@ -33,4 +33,5 @@ public interface TableName {
     String MENU_SUBCATEGORIES = "menu_subcategories";
     String MENU_INFOS = "menu_infos";
     String MENU_MATERIALS = "menu_materials";
+    String SITE_SETTINGS = "site_settings";
 }

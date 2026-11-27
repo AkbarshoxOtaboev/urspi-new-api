@@ -29,6 +29,7 @@ public final class CacheNames {
     public static final String MENU_SUBCATEGORIES = "menu-subcategories";
     public static final String MENU_INFOS = "menu-infos";
     public static final String MENU_MATERIALS = "menu-materials";
+    public static final String SITE_SETTINGS = "site-settings";
 
     private CacheNames() {
     }
